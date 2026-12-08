@@ -1,6 +1,6 @@
 {
   "name": "dobo-knex",
-  "version": "2.10.4",
+  "version": "2.10.6",
   "description": "Knex for Dobo",
   "main": "index.js",
   "scripts": {

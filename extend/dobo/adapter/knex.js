@@ -494,7 +494,7 @@ async function knexFactory () {
       }
       switch (type) {
         case 'daily': {
-          item.sql = item.sql.replace('*', `date_format(${group}, '%Y-%m-%e') as date, ${aggs.join(', ')}`)
+          item.sql = item.sql.replace('*', `date_format(${group}, '%Y-%m-%d') as date, ${aggs.join(', ')}`)
           // item.sql = item.sql.replace('limit ', `group by year(${group}), month(${group}), dayofmonth(${group}) limit `)
           item.sql = item.sql.replace('limit ', `group by date order by date ${sortDir} limit `)
           break

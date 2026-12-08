@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-05
+
+- [2.10.5] Bug fix in `knex.js`
+
 ## 2026-11-20
 
 - [2.10.4] Bug fix in `knex.js`
