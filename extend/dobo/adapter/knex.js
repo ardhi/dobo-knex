@@ -371,7 +371,7 @@ async function knexFactory () {
       delete filter.skip
       delete filter.page
       const { hardCap } = this.app.dobo.getDefaultValues(options)
-      filter.limit = hardCap
+      if (hardCap > -1) filter.limit = hardCap
       const client = this.getClient(model, options)
       const { sort, query } = filter
       const instance = mongoKnex(client(model.collName), query)
@@ -384,7 +384,9 @@ async function knexFactory () {
         instance.orderBy(sorts)
       }
       const data = await instance
-      return { data, hardCapped: true }
+      const result = { data }
+      if (hardCap > -1) result.hardCapped = true
+      return result
     }
 
     /**
